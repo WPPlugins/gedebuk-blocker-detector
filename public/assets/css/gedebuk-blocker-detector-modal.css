@@ -1,0 +1,191 @@
+/* ============================================================
+   Gedebuk Blocker Detector | Modal Frontend Stylesheet
+   Backdrop blur + proteksi tampilan dasar
+   ============================================================ */
+
+/* Overlay gelap dengan efek blur ke halaman di belakangnya */
+.gdbkbd-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 2147483647;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background-color: var(--gdbkbd-overlay, rgba(11, 11, 20, 0.85));
+	-webkit-backdrop-filter: blur(8px) saturate(0.9);
+	backdrop-filter: blur(8px) saturate(0.9);
+	animation: gdbkbd-fade-in 0.25s ease;
+}
+
+@keyframes gdbkbd-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* Box modal */
+.gdbkbd-box {
+	position: relative;
+	max-width: 440px;
+	width: 100%;
+	border-radius: 16px;
+	padding: 30px 26px;
+	text-align: center;
+	background-color: var(--gdbkbd-box-bg, #0b0b14);
+	border: 1px solid rgba(168, 85, 247, 0.18);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	animation: gdbkbd-pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes gdbkbd-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* Efek goyang saat overlay diklik (modal tidak tertutup) */
+.gdbkbd-box.gdbkbd-shake {
+	animation: gdbkbd-shake 0.4s ease;
+}
+
+@keyframes gdbkbd-shake {
+	0%, 100% { transform: translateX(0); }
+	20% { transform: translateX(-8px); }
+	40% { transform: translateX(8px); }
+	60% { transform: translateX(-5px); }
+	80% { transform: translateX(5px); }
+}
+
+.gdbkbd-title {
+	margin: 0 0 12px;
+	font-size: 21px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--gdbkbd-title-color, #ffffff);
+	text-transform: none;
+	user-select: none;
+}
+
+.gdbkbd-content {
+	margin: 0 0 22px;
+	font-size: 14px;
+	line-height: 1.65;
+	color: var(--gdbkbd-content-color, #9b9bb0);
+	white-space: pre-line;
+	text-transform: none;
+	user-select: none;
+}
+
+/* Tombol: lebar mengikuti isi teks, gradient ungu, glow */
+.gdbkbd-button {
+	width: auto;
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	border: none;
+	border-radius: 10px;
+	box-sizing: border-box;
+	height: 40px;
+	min-height: 40px;
+	line-height: 38px;
+	padding: 0 16px;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: inherit;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	text-transform: none;
+	cursor: pointer;
+	background-color: var(--gdbkbd-button-bg, #a855f7);
+	background-image: linear-gradient(
+		135deg,
+		var(--gdbkbd-button-bg, #a855f7),
+		color-mix(in srgb, var(--gdbkbd-button-bg, #a855f7) 65%, #000)
+	);
+	color: var(--gdbkbd-button-text-color, #ffffff);
+	transition: box-shadow 0.2s ease;
+}
+
+.gdbkbd-button:hover {
+	box-shadow: 0 0 16px color-mix(in srgb, var(--gdbkbd-button-bg, #a855f7) 45%, transparent);
+}
+
+/* Blok seleksi teks pada modal agar tidak mudah diutak-atik */
+.gdbkbd-overlay,
+.gdbkbd-overlay * {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Ikon credit: pojok kanan atas overlay, di atas backdrop modal */
+.gdbkbd-credit {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 2;
+	line-height: 0;
+	opacity: 0.45;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gdbkbd-credit:hover {
+	opacity: 1;
+	transform: scale(1.06);
+}
+
+.gdbkbd-credit img {
+	display: block;
+	width: 32px;
+	height: 32px;
+}
+
+/* Tooltip kustom di kiri ikon: bubble + panah di sisi kanan */
+.gdbkbd-credit::before,
+.gdbkbd-credit::after {
+	position: absolute;
+	top: 50%;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease;
+}
+
+.gdbkbd-credit::before {
+	content: attr(data-tip);
+	right: calc(100% + 10px);
+	transform: translateY(-50%);
+	background: var(--gdbkbd-box-bg, #0b0b14);
+	border: 1px solid rgba(168, 85, 247, 0.45);
+	border-radius: 8px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(168, 85, 247, 0.12);
+	color: #f4f4f8;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.2px;
+	line-height: 1.5;
+	padding: 8px 10px;
+	white-space: nowrap;
+	z-index: 3;
+}
+
+.gdbkbd-credit::after {
+	content: "";
+	right: calc(100% + 2px);
+	transform: translateY(-50%);
+	border: 5px solid transparent;
+	border-left: 7px solid var(--gdbkbd-box-bg, #0b0b14);
+	filter: drop-shadow(-2px 0 2px rgba(0, 0, 0, 0.35));
+	z-index: 3;
+}
+
+.gdbkbd-credit:hover::before,
+.gdbkbd-credit:hover::after {
+	opacity: 1;
+}
